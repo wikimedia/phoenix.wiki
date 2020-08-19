@@ -13,7 +13,7 @@ Building this model requires defining boundaries around parts and their interrel
 - Enhance the structure with contextual information by associating parts with Wikidata (to enable natural collections like US Cities)
 - Enable interaction with the structure via API calls. Multiple API calls can be wrapped into a single payload -- or not. 
 
-[Working draft of the PoV model](https://docs.google.com/spreadsheets/d/1ZWuczQQ0XpzCYS92PKXpIP3FM4ds0XPQyz7q9xR5GuE)
+[Working draft of our CDM](https://docs.google.com/spreadsheets/d/1ZWuczQQ0XpzCYS92PKXpIP3FM4ds0XPQyz7q9xR5GuE)
 
 *Note: Honestly, we don't know if it's humanly possible to "structure" Wikipedia documents. We are identifying the Biggest Challenges so we can raise and resolve them organizationally.*
 
@@ -25,7 +25,7 @@ Building this model requires defining boundaries around parts and their interrel
 
 **CQRS**: The current structure inside of MediaWiki is left alone. When changes happen in MW, the new system reacts by getting the necessary information and translating it into the canonical data model.
 
-[Initial Model](https://app.lucidchart.com/documents/view/f283e649-cdb6-4275-9452-7114571a82e7/Q3nNnx6PpfFM)
+[Initial Model of how this works](https://app.lucidchart.com/documents/view/f283e649-cdb6-4275-9452-7114571a82e7/Q3nNnx6PpfFM)
 
 ## Implementation
 We have purposefully defined the implementation toolset for this PoV. We did this so we could focus on the patterns, which present signification challenges, *before deciding which are valuable long term.* By working in AWS, we didn't need to built that toolset.

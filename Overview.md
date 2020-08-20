@@ -30,7 +30,7 @@ Building this model requires defining boundaries around parts and their interrel
 ## Implementation
 We have purposefully defined the implementation toolset for this PoV. We did this so we can focus on the patterns, which present signification challenges, *before deciding which are valuable long term.* By working in AWS, we don't need to build that toolset.
 
-Our next step is *not* to put this exact toolset into production. Our next step is to collectively design an infrastructure that supports the value while also considering the tradeoffs.
+Our next step is not to put this exact toolset into production. Our next step is to collectively design an infrastructure that supports the value while also considering the tradeoffs.
 
 ## What about editing?
 We are beginning to model editing events now. This approach is designed to work *with* any CMS, as part of a system, not replace it. We will be carefully thinking through which patterns apply, which don't, and which need to be included that aren't here. 

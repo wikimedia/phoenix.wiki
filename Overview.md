@@ -6,12 +6,12 @@ The jump from wiki software to modern web architecture (for example, a [reactive
 ## Primary focus
 **Canonical data modeling**<sup>[[2]](#ref2)</sup><sup>[[3]](#ref3)</sup> allows content to be understood by people, programs and machines outside the traditional boundaries of MediaWiki. And, as far as possible, allows consumers<sup>[[4]](#ref4)</sup> to request only what they need.
 
-Building this model requires defining boundaries around parts and their interrelationships. For example, a page has parts (sections) and is also part of collections (about the same topic).
+Building this model requires defining boundaries around parts and their interrelationships. For example, a page has parts (sections) and is also part of collections (about the same topic). Our model:
 
-- Define a predictable structure<sup>[[5]](#ref5)</sup> using industry-standard formats like schema.org (to support predictability and reusability) 
-- Break down prexisting structures (all the content on the Philadephia page) into parts (a section on the History of Philadephia) and establish interrelationships between the parts (to support "only what they need") using hypermedia linking.<sup>[[6]](#ref6)</sup>
-- Enhance the structure with contextual information by associating parts with Wikidata (to enable natural collections like US Cities) and indexing collections with [Elasticsearch](https://www.elastic.co/elasticsearch).
-- Enable interaction with the structure via [API calls](https://graphql.org/). Multiple API calls can be wrapped into a single payload -- or not. 
+- Defines a predictable structure<sup>[[5]](#ref5)</sup> using industry-standard formats like schema.org (to support predictability and reusability) 
+- Breaks down prexisting structures (all the content on the Philadephia page) into parts (a section on the History of Philadephia) and establish interrelationships between the parts (to support "only what they need") using hypermedia linking.<sup>[[6]](#ref6)</sup>
+- Enhances the structure with contextual information by associating parts with Wikidata (to enable natural collections like US Cities) and indexing collections with [Elasticsearch](https://www.elastic.co/elasticsearch).
+- Enables interaction with the structure via [API calls](https://graphql.org/). Multiple API calls can be wrapped into a single payload -- or not. 
 
 [Working draft of our CDM](https://docs.google.com/spreadsheets/d/1ZWuczQQ0XpzCYS92PKXpIP3FM4ds0XPQyz7q9xR5GuE)
 

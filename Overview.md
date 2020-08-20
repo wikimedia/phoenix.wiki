@@ -23,7 +23,7 @@ Building this model requires defining boundaries around parts and their interrel
 
 **Event-based interactions:**<sup>[[8]](#ref8)</sup> activities in the system happen only when they need to happen (asynchronously) with only the information they need to accomplish their aim.
 
-**CQRS**:<sup>[[8]](#ref8)</sup> The current structure inside of MediaWiki is left alone. When changes happen in MW, the new system reacts by getting the necessary information and translating it into the canonical data model.
+**CQRS**:<sup>[[9]](#ref9)</sup> The current structure inside of MediaWiki is left alone. When changes happen in MW, the new system reacts by getting the necessary information and translating it into the canonical data model.
 
 [Initial Model of how this works](https://app.lucidchart.com/documents/view/f283e649-cdb6-4275-9452-7114571a82e7/Q3nNnx6PpfFM)
 

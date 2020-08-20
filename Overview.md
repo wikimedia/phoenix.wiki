@@ -47,6 +47,6 @@ We've modeled a number of use cases, some in partnership with the Structured Dat
 - <a name="ref6">[6]</a>: [Hypermedia linking](https://www.narwhl.com/hypermedia-linking)[↩](#primary-focus)
 - <a name="ref7">[7]</a>: **Loose coupling** is an approach to interconnecting the components in a system so that those componentsdepend on each other to the least extent practicable.[↩](#secondary-focus)
 - <a name="ref8">[8]</a>: [Event-driven architecture on English Wikipedia](https://en.wikipedia.org/wiki/Event-driven_architecture)[↩](#secondary-focus)
-- <a name="ref9">[9]</a>: Command Query Responsibility Segregation (**CQRS**) means exploring the idea that the data model for reading doesn't have to be the same as the model for updating.[↩](#secondary-focus)
+- <a name="ref9">[9]</a>: Command Query Responsibility Segregation (**CQRS**) means that the data model for reading doesn't have to be the same as the model for updating.[↩](#secondary-focus)
 
 

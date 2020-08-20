@@ -1,7 +1,7 @@
 ## Goal
 Explore emerging patterns for building systems that manage and distribute content<sup>[[1]](#ref1)</sup>. 
 
-The jump from wiki software to modern web architecture (a reactive system) is huge and difficult to conceptualize. Experimenting with core patterns enables us to gain insight into the possibilities and potential impossibilities.
+The jump from wiki software to modern web architecture (for example, a [reactive](https://www.reactivemanifesto.org/) system) is huge and difficult to conceptualize. Experimenting with core patterns enables us to gain insight into the possibilities and potential impossibilities.
 
 ## Primary focus
 **Canonical data modeling**<sup>[[2]](#ref2)</sup><sup>[[3]](#ref3)</sup> allows content to be understood by people, programs and machines outside the traditional boundaries of MediaWiki. And, as far as possible, allows consumers<sup>[[4]](#ref4)</sup> to request only what they need.

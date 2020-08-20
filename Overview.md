@@ -36,7 +36,7 @@ Our next step is not to put this exact toolset into production. Our next step is
 We are beginning to model editing events now. This approach is designed to work *with* any CMS, as part of a system, not replace it. We will be carefully thinking through which patterns apply, which don't, and which need to be included that aren't here. 
 
 ## Upcoming use case
-We've modeled a number of use cases, including with the Structured Data Across Wikipedia stakeholders, that will benefit from these patterns. When our initial work is complete, we will be prototyping with the Mobile team, specifically focused on References. 
+We've modeled a number of use cases, some in partnership with the Structured Data Across Wikipedia team, that will benefit from these patterns. When our initial work is complete, we will be prototyping with the Mobile team, specifically focused on References. 
 
 ## Definitions and resources
 - <a name="ref1">[1]</a>: Content is the free knowledge / information being shared on a wiki page about a subject.[↩](#goal)

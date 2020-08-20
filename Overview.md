@@ -15,7 +15,7 @@ Building this model requires defining boundaries around parts and their interrel
 
 [Working draft of our CDM](https://docs.google.com/spreadsheets/d/1ZWuczQQ0XpzCYS92PKXpIP3FM4ds0XPQyz7q9xR5GuE)
 
-*Note: Honestly, we don't know if it's humanly possible to "structure" Wikipedia documents. We are identifying the Biggest Challenges so we can raise and resolve them organizationally.*
+*Note: Honestly, we don't know if it's humanly possible to "structure" Wikipedia documents. We are identifying the Biggest Challenges so we can raise them and resolve them organizationally.*
 
 ## Secondary focus
 
@@ -33,9 +33,7 @@ We have purposefully defined the implementation toolset for this PoV. We did thi
 Our next step is *not* to put this exact toolset into production. Our next step is to collectively design an infrastructure that supports them while also considering the tradeoffs such an infrastructure will require.
 
 ## What about editing?
-We don't know, yet. We are beginning to model that now.
-
-Note: A reactive system is not designed to replace content management software, with layers of storage, logic and display running on page load. The goal is a loose coupling of asynchronously-choreographed capabilities. Not all system events intertwine. The editing workflow will be in relationship to these patterns, but not necessarily ensconced in them. 
+We are beginning to model editing events now. This approach is designed to work *with* any CMS, as part of a system, not replace it. We will be carefully thinking through which patterns apply, which don't, and which need to be included that aren't here. 
 
 ## Definitions and resources
 - <a name="ref1">[1]</a>: Content is the free knowledge / information being shared on a wiki page about a subject.[↩](#goal)

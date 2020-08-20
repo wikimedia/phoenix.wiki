@@ -39,7 +39,7 @@ We are beginning to model editing events now. This approach is designed to work 
 - <a name="ref1">[1]</a>: Content is the free knowledge / information being shared on a wiki page about a subject.[↩](#goal)
 - <a name="ref2">[2]</a>: [Enterprise Integration Patterns: CDM](https://www.enterpriseintegrationpatterns.com/patterns/messaging/CanonicalDataModel.html)[↩](#primary-focus)
 - <a name="ref3">[3]</a>: [CDM pitfalls and approaches](https://www.innoq.com/en/blog/thoughts-on-a-canonical-data-model/)[↩](#primary-focus))
-- <a name="ref4">[4]</a>: Consumers are people, programs (like a front-end application) and machines who are using content outside the context of MediaWiki. MediaWiki could be a consumer.[↩](#primary-focus)
+- <a name="ref4">[4]</a>: Consumers are people, programs (like a front-end application) and machines who are using content outside the context of MediaWiki. MediaWiki could also be a consumer.[↩](#primary-focus)
 - <a name="ref5">[5]</a>: [Model your Application Domain, not your JSON structures](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.1066.5369&rep=rep1&type=pdf)[↩](#primary-focus)
 - <a name="ref6">[6]</a>: [Hypermedia linking](https://www.narwhl.com/hypermedia-linking)[↩](#primary-focus)
 - <a name="ref7">[7]</a>:Loose coupling is an approach to interconnecting the components in a system so that those componentsdepend on each other to the least extent practicable.[↩](#secondary-focus)

@@ -1,5 +1,11 @@
 # Storage
 
+## Atomicity
+
+In MediaWiki, it goes without saying that document changes are atomic – pages and corresponding attributes are written at once as part of a strong transaction.  In the proof-of-concept, an alternative document structure is explored, one where the vertices of a document model are themselves first class objects in what is potentially a connected graph (a vertex could be connected to those belonging to entirely different documents).  However, in the proof-of-concept, nodes that make up the document graph are __not__ committed atomically.  This creates any number of scenarios both transient and non where results can be incorrect (a graph representing a view of the content that never existed, at any version).
+
+<!--
+
 [[images/storage0.png]]
 
 [[images/storage1.png]]
@@ -9,3 +15,5 @@
 [[images/storage3.png]]
 
 [[images/storage4.png]]
+
+-->

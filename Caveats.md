@@ -3,7 +3,7 @@
 ## MediaWiki is canonical
 
 Likely the single most important take-away from looking at a system like this is that _MediaWiki is canonical_. Any
-attempt to impose structure in a downstream system, that does not exist in the source document, is problematic. For
+attempt to impose structure or semantics in a downstream system, that do not exist upstream, is problematic. For
 example:
 
 ### Section naming

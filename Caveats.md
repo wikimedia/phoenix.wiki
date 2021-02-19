@@ -8,43 +8,38 @@ example:
 
 ### Section naming
 
-The proof-of-concept aims to store a context-dependant name, or label, as an attribute associated with each document
+The proof-of-concept aims to store a contextual name, or label, as an attribute associated with each document
 section. MediaWiki does not model an attribute that is suitable for this; The parser adds unique `id` attributes to
 each element (unique to the document), but they are opaque (`mwAA`, `mwAB`, etc), and unstable across document
 revisions. There is a _convention_ to include a header at the beginning of each, with text labeling the section, and
-this is what the proof-of-concept uses for its `name` attribute. However, since it is only a convention, we can
-expect to see sections without labels, duplicate labels, and there can be no expectation of stability from one
-revision to the next.
+this is what the proof-of-concept uses for its `name` attribute. However, since it is only a convention, and since
+editors can change headers arbitrarily, we can expect to see sections without labels, duplicate labels, and there can
+be no expectation of stability from one revision to the next.
+
+### Possible solutions
+
+Stable and unique contextual section names are something that need to be supported in MediaWiki.
 
 ### Document graph storage
 
-The proof-of-concept parses HTML documents into graphs consisting of `Page` objects, and an array of `Node` objects
-corresponding to top-level sections. `Node`s and `Page`s reference one another using `isPartOf` and `hasPart` attributes
-respectively, and `Node.isPartOf` is an array, alluding to the possibility that (in the future) a `Node` could be
-included in an arbitrary number of `Page`s. `Page` and `Node` objects are stored individually as JSON-encoded files,
-and MediaWiki revisions are elided, each new object overwrites the last.
+In MediaWiki, whole documents are written at once as opaque strings in a [strong database transaction][acid]. The
+proof-of-concept however, parses MediaWiki documents into graphs consisting of a `Page` object, and an array of `Node`
+objects, each corresponding to a top-level section. `Node`s and `Page`s reference one another using `isPartOf` and
+`hasPart` attributes respectively, and `Node.isPartOf` is an array, alluding to the possibility that a `Node` could be
+included in an arbitrary number of `Page`s. These `Page` and `Node` objects are then stored individually as
+JSON-encoded files, and MediaWiki revisions are elided (each new object overwrites the last). Overwriting parts of the
+document in a distributed, asynchronous fashion like this provides no guarantees of document correctness.
 
-In MediaWiki, whole documents are persisted as opaque strings as part of a strong database transaction; Changes to a
-document in MediaWiki (any change) is [atomic and isolated][acid].
+### Possible solutions
+
+Secondary systems must match MediaWiki's document-based write model, or race conditions will result in inconsistencies
+(both transient and not). For example:
+
+- The _latest-revision-only_ semantics described above would be possible if a) writes are guaranteed to be total
+  ordered, and b) output were written to single files
+- Another possibility would be to store document parts according to the MediaWiki document revision, sequencing the
+  writes so that the root node (`Page`) is written only after the rest have been successfully committed (essentially
+  making the entire operation atomic and isolated). This use of revisions is for concurrency control; Exposing the
+  revision to clients wouldn't be necessary
 
 [acid]: https://en.wikipedia.org/wiki/ACID
-
-<!--
-
-# Storage
-
-## Atomicity
-
-In MediaWiki, it goes without saying that document changes are atomic – pages in their entirety and all corresponding attributes are written at once as part of a strong transaction. In the proof-of-concept, an alternative document structure is explored, one where the vertices of a document model are themselves first class objects in what is potentially a connected graph (a vertex could be connected to those belonging to entirely different documents). However, in the proof-of-concept, the collection of nodes that make up a document graph are _not_ committed atomically. This creates any number of scenarios, both transient and non-transient, where results can be incorrect (a graph representing a view of the content that never existed, in any version).
-
-[[images/storage0.png]]
-
-[[images/storage1.png]]
-
-[[images/storage2.png]]
-
-[[images/storage3.png]]
-
-[[images/storage4.png]]
-
--->

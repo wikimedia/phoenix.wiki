@@ -40,6 +40,6 @@ Secondary systems must match MediaWiki's document-based write model, or race con
 - Another possibility would be to store document parts according to the MediaWiki document revision, sequencing the
   writes so that the root node (`Page`) is written only after the rest have been successfully committed (essentially
   making the entire operation atomic and isolated). This use of revisions is for concurrency control; Exposing the
-  revision to clients wouldn't be necessary
+  revision to clients would not be a requirement
 
 [acid]: https://en.wikipedia.org/wiki/ACID

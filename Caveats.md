@@ -18,17 +18,14 @@ be no expectation of stability from one revision to the next.
 
 ### Possible solutions
 
-Stable and unique contextual section names are something that need to be supported in MediaWiki.
+Add wikitext/MediaWiki support for contextual section naming.
 
 ### Document graph storage
 
 In MediaWiki, whole documents are written at once as opaque strings in a [strong database transaction][acid]. The
-proof-of-concept however, parses MediaWiki documents into graphs consisting of a `Page` object, and an array of `Node`
-objects, each corresponding to a top-level section. `Node`s and `Page`s reference one another using `isPartOf` and
-`hasPart` attributes respectively, and `Node.isPartOf` is an array, alluding to the possibility that a `Node` could be
-included in an arbitrary number of `Page`s. These `Page` and `Node` objects are then stored individually as
-JSON-encoded files, and MediaWiki revisions are elided (each new object overwrites the last). Overwriting parts of the
-document in a distributed, asynchronous fashion like this provides no guarantees of document correctness.
+proof-of-concept however, parses MediaWiki documents into graphs of objects stored individually as JSON-encoded files,
+and MediaWiki revisions are elided (each new object overwrites the last). Overwriting parts of the document in a
+distributed, asynchronous fashion like this provides no guarantees of document correctness.
 
 ### Possible solutions
 

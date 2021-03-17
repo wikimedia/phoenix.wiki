@@ -97,8 +97,23 @@ POST /topics/_delete_by_query
 }
 ```
 
+Followed by the update, similar to before:
+
+```
+POST /topics/_doc/
+{
+  "node_id": "/node/aabbccddeeff",
+  "id": "Q2",
+  "salience": 0.5
+}
+```
+
+_NOTE: Single document indexing requests are show above for clarity; Phoenix performs index operations using the
+[Bulk index API][bulk_index_api]._
+
 [elastic]: https://www.elastic.co/
 [delete_by_query]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete-by-query.html
+[bulk_index_api]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html
 
 ## Inlined v pregenerated transforms
 

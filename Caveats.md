@@ -63,7 +63,7 @@ POST /topics/_doc/
 ```
 
 Searches on topic ID (`id`) can then return matching documents that contain corresponding node/page section, sorted by
-salience. For example
+salience. For example:
 
 ```
 GET /topics/_search
@@ -84,7 +84,7 @@ GET /topics/_search
 ```
 
 However, when a node changes, this requires that we first delete all documents with a matching `node_id`, before
-applying updates for the new set of topics. This is done with the [Delete by query API][delete_by_query].
+applying updates for the new set of topics. This is done with the [Delete by query API][delete_by_query]...
 
 ```
 POST /topics/_delete_by_query
@@ -97,7 +97,7 @@ POST /topics/_delete_by_query
 }
 ```
 
-Followed by the update, similar to before:
+Followed by an update, similar to before:
 
 ```
 POST /topics/_doc/
@@ -108,13 +108,30 @@ POST /topics/_doc/
 }
 ```
 
-_NOTE: Single document indexing requests are show above for clarity; Phoenix performs index operations using the
+_NOTE: Single document indexing requests are shown above for clarity; Phoenix performs index operations using the
 [Bulk index API][bulk_index_api]._
+
+There are a number of issues with this implementation. For example:
+
+Elasticsearch takes a snapshot of the index when it begins, then performs multiple sequential search requests to find
+matching documents. A bulk delete request is then performed for each batch of matching documents. If the document
+changes between the time when the snapshot is taken and the deletes succeed, then the operation fails (returning
+a version conflict), but any already completed batch deletes _will stick_ (they are not rolled back). This renders the
+two step (search-delete, index) described above unsafe for concurrency, and subject to issues of correctness when
+failures occur.
+
+Compounding these localized concurrency issues are the fact that indexing updates are also generally subject to the
+same issues as [document updates](#document-graph-storage).
 
 [elastic]: https://www.elastic.co/
 [delete_by_query]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete-by-query.html
 [bulk_index_api]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html
 
+#### Possible solutions
+
+TODO: Do.
+
+<!--
 ## Inlined v pregenerated transforms
 
 TODO: Do.
@@ -122,3 +139,5 @@ TODO: Do.
 ## Denormalized storage of DOM objects
 
 TODO: Do.
+
+-->

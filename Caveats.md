@@ -10,8 +10,9 @@
     - [Possible solutions](#possible-solutions-1)
 - [Topics indexing](#topics-indexing)
   - [Possible solutions](#possible-solutions-2)
-- [Denormalized storage of DOM objects](#denormalized-storage-of-dom-objects)
+- [Normalized storage of DOM objects](#normalized-storage-of-dom-objects)
   - [Possible solutions](#possible-solutions-3)
+- [In-lined v pregenerated transforms](#in-lined-v-pregenerated-transforms)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -143,15 +144,7 @@ Indexing of keywords/topics need to be transactional (including with the documen
 guaranteed. Similar to [document graph storage above](#document-graph-storage), one way to achieve this is through the
 use of [multiversion concurrency control][mvcc].
 
-<!--
-## In-lined v pregenerated transforms
-
-TODO: Do.
--->
-
-<a name="possible-solutions-denormalized-storage" />
-
-## Denormalized storage of DOM objects
+## Normalized storage of DOM objects
 
 The proof-of-concept parses MediaWiki documents into graphs of objects stored individually as JSON-encoded files; At
 the time of writing, documents are deconstructed into a `Page` object and a collection of `Node` objects that
@@ -178,7 +171,18 @@ ID of the first `Node`, and then retrieve it. The latency of this transaction is
 transaction. And, while concurrency can be used to retreive `Node`s correponding to all `hasPart` members, if the
 graph were ever extended beyond top-level sections, total transaction latency would be a mulitple of the max depth.
 
+<a name="possible-solutions-normalized-storage" />
+
 ### Possible solutions
+
+- Store the entire document (the graph) as a single file that is deserialized upon every request. This will not support
+  updating document object files in a transactional way (not without some form of external coordination), but so long
+  as MediaWiki is canonical this remains moot. Additionally, while this may require reading and deserializing more of
+  the document than will be returned in every situation, it is more efficient from a resource utilization perspective,
+  and provides for significantly lower (and more predictable) request latencies.
+- Utilize something other than file storage (a datastore providing more favorable characteristics for these semantics)
+
+## In-lined v pregenerated transforms
 
 TODO: Do.
 

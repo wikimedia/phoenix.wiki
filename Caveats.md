@@ -38,6 +38,8 @@ be no expectation of stability from one revision to the next.
 
 Add wikitext/MediaWiki support for contextual section naming.
 
+<a name="document-graph-storage" />
+
 ### Document graph storage
 
 In MediaWiki, whole documents are written at once as opaque strings in a [strong database transaction][acid]. The
@@ -56,9 +58,6 @@ Secondary systems must match MediaWiki's document-based write model, or race con
   writes so that the root node (`Page`) is written only after the rest have been successfully committed (essentially
   making the entire operation atomic and isolated). This use of revisions is for [concurrency control][mvcc]; Exposing
   the revision to clients wouldn't be necessary
-
-[acid]: https://en.wikipedia.org/wiki/ACID
-[mvcc]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control
 
 ## Topics indexing
 
@@ -134,15 +133,14 @@ two step (search-delete, index) described above unsafe for concurrency, and subj
 failures occur.
 
 Compounding these localized concurrency issues are the fact that indexing updates are also generally subject to the
-same issues as [document updates](#document-graph-storage).
-
-[elastic]: https://www.elastic.co/
-[delete_by_query]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete-by-query.html
-[bulk_index_api]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html
+same issues as [document updates](#document-graph-storage) (i.e. the incorrectness is not limited to indexing,
+but _what is being indexed_, as well).
 
 ### Possible solutions
 
-TODO: Do.
+Indexing of keywords/topics need to be transactional (including with the document update) or correctness cannot be
+guaranteed. Similar to [document graph storage above](#document-graph-storage), one way to achieve this is through the
+use of [multiversion concurrency control][mvcc].
 
 <!--
 ## Inlined v pregenerated transforms
@@ -154,3 +152,9 @@ TODO: Do.
 TODO: Do.
 
 -->
+
+[acid]: https://en.wikipedia.org/wiki/ACID
+[bulk_index_api]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html
+[delete_by_query]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete-by-query.html
+[elastic]: https://www.elastic.co/
+[mvcc]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control

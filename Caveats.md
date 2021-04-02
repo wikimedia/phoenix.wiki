@@ -1,5 +1,18 @@
 # Caveats
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [MediaWiki is canonical](#mediawiki-is-canonical)
+  - [Section naming](#section-naming)
+    - [Possible solutions](#possible-solutions)
+  - [Document graph storage](#document-graph-storage)
+    - [Possible solutions](#possible-solutions-1)
+- [Topics indexing](#topics-indexing)
+  - [Possible solutions](#possible-solutions-2)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 <!--
 - Stored objects with a primary key based on an unstable contextual label will leak storage if/when the
   label changes.
@@ -127,7 +140,7 @@ same issues as [document updates](#document-graph-storage).
 [delete_by_query]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete-by-query.html
 [bulk_index_api]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html
 
-#### Possible solutions
+### Possible solutions
 
 TODO: Do.
 

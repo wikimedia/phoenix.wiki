@@ -10,13 +10,14 @@
     - [Possible solutions](#possible-solutions-1)
 - [Topics indexing](#topics-indexing)
   - [Possible solutions](#possible-solutions-2)
+- [Denormalized storage of DOM objects](#denormalized-storage-of-dom-objects)
+  - [Possible solutions](#possible-solutions-3)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 <!--
 - Stored objects with a primary key based on an unstable contextual label will leak storage if/when the
   label changes.
-- The query-delete-update model of indexing in Elasticsearch isn't concurrency-safe
 -->
 
 ## MediaWiki is canonical
@@ -143,15 +144,43 @@ guaranteed. Similar to [document graph storage above](#document-graph-storage), 
 use of [multiversion concurrency control][mvcc].
 
 <!--
-## Inlined v pregenerated transforms
+## In-lined v pregenerated transforms
 
 TODO: Do.
+-->
+
+<a name="possible-solutions-denormalized-storage" />
 
 ## Denormalized storage of DOM objects
 
-TODO: Do.
+The proof-of-concept parses MediaWiki documents into graphs of objects stored individually as JSON-encoded files; At
+the time of writing, documents are deconstructed into a `Page` object and a collection of `Node` objects that
+correspond with top-level sections. The decision to stop at top-level sections was somewhat arbitrary; The system was
+modeled such that sections could be further decomposed, resulting in an object/file graph of arbitrary depth.
 
--->
+Storing these objects separately enables them to be updated entirely independent of one another, and this was
+intentional as one aim of the Po[CV] was to explore the notion of documents composed of separately versioned, reusable
+objects. However, storing these objects as separate files also _requires_ them to be both updated and read
+independently, which does create problems.
+
+In addition to the problems with concurrency ([already covered above](#document-graph-storage)), discrete storage means
+that requests that require marshaling more than a single object will require an equal number of discreet storage
+requests to satisfy. For example: A typical lazy-load scenario might require reading a document's `Page` object and the
+`Node` corresponding to the first top-level section, thus incurring two separate storage requests to satisfy (i.e. 2x
+the network & disk IO, etc). Full document reads and writes require `N+1` operations where `N` is the number of
+top-level sections. This only becomes worse if top-level sections are further decomposed and the object graph extended
+as this contributes to a corresponding increase of `N`.
+
+Another issue created by storage patterned this way relates to request latency. Relationships are established between
+nodes — in both directions — by array attributes `hasPart` and `isPartOf`. To continue the lazy-load example above
+that required a `Page` and one `Node` objects, we would first need to retrieve the `Page`, unmarshal to determine the
+ID of the first `Node`, and then retrieve it. The latency of this transaction is on the order of 2x that of a single
+transaction. And, while concurrency can be used to retreive `Node`s correponding to all `hasPart` members, if the
+graph were ever extended beyond top-level sections, total transaction latency would be a mulitple of the max depth.
+
+### Possible solutions
+
+TODO: Do.
 
 [acid]: https://en.wikipedia.org/wiki/ACID
 [bulk_index_api]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html

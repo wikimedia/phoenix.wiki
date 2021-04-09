@@ -13,6 +13,7 @@
 - [Normalized storage of DOM objects](#normalized-storage-of-dom-objects)
   - [Possible solutions](#possible-solutions-3)
 - [In-lined v pregenerated transforms](#in-lined-v-pregenerated-transforms)
+  - [Possible solutions](#possible-solutions-4)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -184,6 +185,27 @@ graph were ever extended beyond top-level sections, total transaction latency wo
 
 ## In-lined v pregenerated transforms
 
+One objective of the Po[CV] was to explore architectual patterns that would allow content to be maintained in a
+[reactive][reactive] manner. As a result, the system consumes a stream of edit events, retrieves an HTML representation
+of updated documents, and stores them — along with any associated data — as JSON-encoded files. In the context of
+demonstrating how changes might one day be propagated through an event-driven distributed system, and applied to
+canonical content, this makes sense. However, in the context of a production system that produces an alternative (generated) representation of content from an external source, this is problematic.
+
+One problem with this approach is that the format being consumed is HTML — itself a generated format — the result of
+marshalling wikitext formatted source into version-specific Parsoid output. This generated HTML is an aggregate of not
+just the text provided by editors, but any transclusions (templates, other pages, etc) and dynamically generated output
+(think Lua scripting). This means that a change to a template (for example) results in changes to the generated output
+of every page that transcludes it. Any system providing a materialized representation will need to track changes to the
+source of transclusions in order to regenerate the transitive dependencies — which can be thousands, tens of thousands,
+or more in depth. To make matters even worse, there are languages that have two or more variants, each of which results
+in different output for the same source document. Given read distribution, only a fraction of this generated content
+will ever be read, and under ideal caching, it will only ever be read once.
+
+The cost, both in terms of resources and complextity for a system like is _very high_, a fact that [we have learned the
+hard way should be avoided][service_recommendations].
+
+### Possible solutions
+
 TODO: Do.
 
 [acid]: https://en.wikipedia.org/wiki/ACID
@@ -191,3 +213,5 @@ TODO: Do.
 [delete_by_query]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete-by-query.html
 [elastic]: https://www.elastic.co/
 [mvcc]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control
+[reactive]: https://en.wikipedia.org/wiki/Reactive_programming
+[service_recommendations]: https://www.mediawiki.org/wiki/Core_Platform_Team/Decisions_Architecture_Research_Documentation/Services_Architecture_Recommendations_(2019)

@@ -206,12 +206,21 @@ hard way should be avoided][service_recommendations].
 
 ### Possible solutions
 
-TODO: Do.
+Use Parsoid to generate alternative output formats. This is entirely consistent with what Parsoid already does — it
+parses a wikitext source document into an [AST][ast], and then marshals it to an output format
+[based on the request][parsoid_version]. Currently all of the supported formats are HTML (specifically, different
+versions of the Parsoid HTML format), but other formats are possible.
+
+It would be difficult to overstate the engineering and compute resources this could save, or the reduction in
+complexity. It is entirely compatable with the existing caching infrastructure, including the parser cache (and
+even leaves open the possibility of caching the AST).
 
 [acid]: https://en.wikipedia.org/wiki/ACID
+[ast]: https://en.wikipedia.org/wiki/Abstract_syntax_tree
 [bulk_index_api]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-bulk.html
 [delete_by_query]: https://www.elastic.co/guide/en/elasticsearch/reference/current/docs-delete-by-query.html
 [elastic]: https://www.elastic.co/
 [mvcc]: https://en.wikipedia.org/wiki/Multiversion_concurrency_control
+[parsoid_versions]: https://www.mediawiki.org/wiki/Parsoid/API#Content_Negotiation
 [reactive]: https://en.wikipedia.org/wiki/Reactive_programming
 [service_recommendations]: https://www.mediawiki.org/wiki/Core_Platform_Team/Decisions_Architecture_Research_Documentation/Services_Architecture_Recommendations_(2019)

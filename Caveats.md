@@ -208,7 +208,7 @@ hard way should be avoided][service_recommendations].
 
 Use Parsoid to generate alternative output formats. This is entirely consistent with what Parsoid already does — it
 parses a wikitext source document into an [AST][ast], and then marshals it to an output format
-[based on the request][parsoid_version]. Currently all of the supported formats are HTML (specifically, different
+[based on the request][parsoid_versions]. Currently all of the supported formats are HTML (specifically, different
 versions of the Parsoid HTML format), but other formats are possible.
 
 It would be difficult to overstate the engineering and compute resources this could save, or the reduction in
